@@ -1,0 +1,40 @@
+{
+  "name": "yumaguard",
+  "version": "1.0.0",
+  "description": "Zero-dependency Bittensor Subnet Incentive Mechanism Stress-Tester, Yuma Consensus v2 + Liquid Alpha Adversarial Simulator, and Live Finney/Testnet Subtensor RPC Lab.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ngominhtam1998 <ngominhtam1998@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ngominhtam1998/yumaguard.git"
+  },
+  "homepage": "https://ngominhtam1998.github.io/yumaguard/",
+  "main": "./src/index.mjs",
+  "bin": {
+    "yumaguard": "./bin/yumaguard.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "bittensor",
+    "tao",
+    "yuma-consensus",
+    "liquid-alpha",
+    "commit-reveal",
+    "subnet",
+    "subtensor",
+    "substrate",
+    "security",
+    "adversarial-testing"
+  ],
+  "scripts": {
+    "test": "node --test tests/yumaguard.test.mjs",
+    "live": "node bin/yumaguard.mjs live --network finney",
+    "audit": "node bin/yumaguard.mjs audit --scenario all",
+    "harden": "node bin/yumaguard.mjs harden --scenario weight-copy",
+    "snapshot": "node scripts/capture_live_snapshot.mjs",
+    "sync:docs": "node scripts/sync_docs_lib.mjs"
+  }
+}

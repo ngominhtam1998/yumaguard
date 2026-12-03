@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YumaGuard — Bittensor Subnet Incentive Security &amp; Live Finney RPC Lab</title>
+    <meta
+      name="description"
+      content="Zero-dependency Bittensor Subnet Incentive Mechanism Stress-Tester, Yuma Consensus v2 + Liquid Alpha Adversarial Simulator, and Live Finney/Testnet Subtensor RPC Lab."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 2L4 5.6V11.8C4 16.9 7.4 21.4 12 22.8C16.6 21.4 20 16.9 20 11.8V5.6L12 2Z' stroke='%2322D3EE' stroke-width='2' fill='%23070b12'/%3E%3Cpath d='M8.4 9.5H15.6M12 9.5V16.2C12 16.8 12.4 17.2 13 17.2H14.2' stroke='%2310B981' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2L4 5.6V11.8C4 16.9 7.4 21.4 12 22.8C16.6 21.4 20 16.9 20 11.8V5.6L12 2Z"
+                stroke="#22D3EE"
+                stroke-width="1.8"
+                fill="rgba(34,211,238,0.12)"
+              />
+              <path
+                d="M8.4 9.5H15.6M12 9.5V16.2C12 16.8 12.4 17.2 13 17.2H14.2"
+                stroke="#10B981"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">
+              YumaGuard <span class="version-pill mono">v1.0.0 · ZERO-DEP</span>
+            </h1>
+            <p class="brand-sub">
+              Bittensor Subnet Incentive Mechanism Stress-Tester &amp; Live Finney/Testnet Subtensor Lab
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="status-pill mono" id="global-status-pill">
+            <span class="status-dot" id="global-status-dot"></span>
+            <span id="global-status-text">Loading Finney telemetry...</span>
+          </div>
+          <button class="btn btn-primary" id="btn-ping-all" type="button">
+            Live RPC Ping
+          </button>
+          <a
+            class="btn"
+            href="https://github.com/ngominhtam1998/yumaguard"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <nav class="tabs" role="tablist" aria-label="YumaGuard Workspace">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="telemetry" type="button">
+          <span class="tab-num">01</span> Live Network Telemetry
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="lab" type="button">
+          <span class="tab-num">02</span> Adversarial Attack Lab
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="matrix" type="button">
+          <span class="tab-num">03</span> Yuma Consensus Matrix Explorer
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="export" type="button">
+          <span class="tab-num">04</span> CI/CD Hardening Diff &amp; Export
+        </button>
+      </nav>
+
+      <!-- TAB 1: LIVE NETWORK TELEMETRY -->
+      <section class="tab-panel active" id="panel-telemetry" role="tabpanel">
+        <div class="grid-2" id="network-cards"></div>
+
+        <div class="card" style="margin-top: 16px">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Live Finney Subnet Hyperparameter Auditor (Pure-JS SCALE Storage)</h2>
+              <p class="card-sub">
+                Queries real on-chain <code>SubtensorModule</code> maps (<code>Identity</code>, <code>Twox64Concat</code>,
+                <code>Blake2_128Concat</code>) and scores each subnet against all 5 adversarial vectors.
+              </p>
+            </div>
+            <div class="query-bar">
+              <label for="custom-netuid" class="mono" style="font-size: 12px; color: var(--text-secondary)">
+                NetUID:
+              </label>
+              <input
+                id="custom-netuid"
+                class="input-field"
+                type="number"
+                min="1"
+                max="160"
+                value="19"
+              />
+              <button class="btn btn-primary btn-sm" id="btn-query-subnet" type="button">
+                Fetch Live Subnet RPC
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subnet</th>
+                  <th>Active UIDs</th>
+                  <th>Tempo</th>
+                  <th>Kappa (κ)</th>
+                  <th>Commit-Reveal</th>
+                  <th>Liquid Alpha</th>
+                  <th>Immunity</th>
+                  <th>Min W</th>
+                  <th>Hardening Score</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="subnet-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ADVERSARIAL ATTACK LAB -->
+      <section class="tab-panel" id="panel-lab" role="tabpanel">
+        <div class="scenario-strip" id="scenario-strip"></div>
+
+        <div class="lab-grid">
+          <aside class="card">
+            <div class="card-header" style="margin-bottom: 10px">
+              <div>
+                <h2 class="card-title">Hyperparameter Controls</h2>
+                <p class="card-sub" id="active-profile-label">Profile: Vulnerable Baseline</p>
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <button class="btn btn-sm" id="preset-vulnerable" type="button">Vulnerable</button>
+              <button class="btn btn-emerald btn-sm" id="preset-hardened" type="button">Hardened</button>
+              <button class="btn btn-primary btn-sm" id="preset-sn19" type="button">Load SN19 Live</button>
+            </div>
+
+            <div class="toggle-row">
+              <label for="ctrl-cr-enabled">Commit-Reveal Weights</label>
+              <input id="ctrl-cr-enabled" type="checkbox" />
+            </div>
+
+            <div class="toggle-row">
+              <label for="ctrl-la-enabled">Liquid Alpha EMA Bonds</label>
+              <input id="ctrl-la-enabled" type="checkbox" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Kappa (κ Consensus Quantile)</span>
+                <span class="control-val" id="val-kappa">0.30</span>
+              </div>
+              <input id="ctrl-kappa" type="range" min="0.15" max="0.80" step="0.01" value="0.30" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Cartel / Attacker Stake (%)</span>
+                <span class="control-val" id="val-cartel">36%</span>
+              </div>
+              <input id="ctrl-cartel" type="range" min="10" max="48" step="1" value="36" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Commit-Reveal Interval (Epochs)</span>
+                <span class="control-val" id="val-cr-interval">0</span>
+              </div>
+              <input id="ctrl-cr-interval" type="range" min="0" max="6" step="1" value="0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Liquid Alpha High (α_high)</span>
+                <span class="control-val" id="val-alpha-high">0.85</span>
+              </div>
+              <input id="ctrl-alpha-high" type="range" min="0.50" max="0.95" step="0.01" value="0.85" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Bonds Moving Avg (β × 10⁶)</span>
+                <span class="control-val" id="val-bma">950,000</span>
+              </div>
+              <input id="ctrl-bma" type="range" min="700000" max="980000" step="10000" value="950000" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Immunity Period (Blocks)</span>
+                <span class="control-val" id="val-immunity">14,400</span>
+              </div>
+              <input id="ctrl-immunity" type="range" min="1200" max="21600" step="600" value="14400" />
+            </div>
+
+            <div class="control-group" style="margin-bottom: 0">
+              <div class="control-label">
+                <span>Min Allowed Weights (Diversity)</span>
+                <span class="control-val" id="val-min-weights">1</span>
+              </div>
+              <input id="ctrl-min-weights" type="range" min="1" max="20" step="1" value="1" />
+            </div>
+          </aside>
+
+          <div>
+            <div class="card" style="margin-bottom: 14px">
+              <div class="card-header" style="margin-bottom: 8px">
+                <div>
+                  <h2 class="card-title" id="lab-scenario-title">Weight-Copying Free-Rider Attack</h2>
+                  <p class="card-sub" id="lab-scenario-desc"></p>
+                </div>
+                <span class="badge badge-crimson" id="lab-risk-badge">HIGH</span>
+              </div>
+
+              <div class="grid-4" id="lab-kpis"></div>
+
+              <div class="chart-box">
+                <div class="chart-head">
+                  <span class="chart-title">Adversarial Emission Drain Trajectory (18 Epochs)</span>
+                  <div class="legend">
+                    <span class="legend-item">
+                      <span class="swatch" style="background: #ef4444"></span> Current Config Drain %
+                    </span>
+                    <span class="legend-item">
+                      <span class="swatch" style="background: #10b981"></span> Hardened Target Drain %
+                    </span>
+                  </div>
+                </div>
+                <div id="chart-trajectory"></div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-head">
+                  <span class="chart-title">All 5 Adversarial Suites — Security Score Comparison (0–100)</span>
+                  <div class="legend">
+                    <span class="legend-item">
+                      <span class="swatch" style="background: #f59e0b"></span> Current Config
+                    </span>
+                    <span class="legend-item">
+                      <span class="swatch" style="background: #22d3ee"></span> Hardened Target
+                    </span>
+                  </div>
+                </div>
+                <div id="chart-suite-bars"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: YUMA CONSENSUS MATRIX EXPLORER -->
+      <section class="tab-panel" id="panel-matrix" role="tabpanel">
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="matrix-title">Validator × Miner Yuma Consensus Matrix</h2>
+              <p class="card-sub">
+                Exact final-epoch 12×24 matrices. Red labels denote adversarial validators / miners in the active scenario.
+              </p>
+            </div>
+            <div class="matrix-controls" id="matrix-mode-buttons">
+              <button class="btn btn-primary btn-sm" data-mode="weights" type="button">Raw Weights W</button>
+              <button class="btn btn-sm" data-mode="clipped" type="button">Clipped W̄ = min(W,C)</button>
+              <button class="btn btn-sm" data-mode="bonds" type="button">EMA Bonds B</button>
+              <button class="btn btn-sm" data-mode="delta" type="button">Clipped Penalty (W - W̄)</button>
+            </div>
+          </div>
+          <div class="matrix-wrap" id="matrix-heatmap"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Miner Consensus C_j &amp; Incentive I_j Split</h2>
+                <p class="card-sub">Exact Yuma v2 emission conservation across all 24 miner UIDs</p>
+              </div>
+              <span class="badge badge-emerald" id="badge-sum-i">sum(I) = 1.000000</span>
+            </div>
+            <div id="chart-miner-split"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Validator Stake S_i vs Dividend D_i Capture</h2>
+                <p class="card-sub">Compares proportional stake against actual earned Yuma v2 dividends</p>
+              </div>
+              <span class="badge badge-emerald" id="badge-sum-d">sum(D) = 1.000000</span>
+            </div>
+            <div id="chart-validator-split"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CI/CD HARDENING DIFF & EXPORT -->
+      <section class="tab-panel" id="panel-export" role="tabpanel">
+        <div class="summary-banner" id="export-summary-banner"></div>
+
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Bittensor Subtensor Hyperparameter Hardening Diff</h2>
+              <p class="card-sub">Concrete parameter delta generated from your active simulator / live subnet state</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button class="btn btn-emerald btn-sm" id="btn-download-json" type="button">
+                Download yumaguard-audit.json
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hyperparameter</th>
+                  <th>On-Chain Storage Field</th>
+                  <th>Current Value</th>
+                  <th>Recommended Target</th>
+                  <th>Security Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="diff-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Executable <code>btcli</code> Remediation Commands</h2>
+                <p class="card-sub" id="btcli-subtitle">Targeted at Subnet SN19</p>
+              </div>
+              <button class="btn btn-sm" id="btn-copy-btcli" type="button">Copy Commands</button>
+            </div>
+            <pre class="code-block" id="code-btcli"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">GitHub Actions CI/CD Security Gate</h2>
+                <p class="card-sub">Blocks subnet hyperparameter PRs when composite score drops under 75/100</p>
+              </div>
+              <button class="btn btn-sm" id="btn-copy-gha" type="button">Copy YAML</button>
+            </div>
+            <pre class="code-block" id="code-gha"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>YumaGuard</strong> — Built for the 2026 Bittensor Global Hackathon (Track 2: Developer Tools &amp; Infrastructure) · MIT License
+      </div>
+      <div>
+        Zero-dependency ES Modules · Live Subtensor HTTPS JSON-RPC ·
+        <a href="https://github.com/ngominhtam1998/yumaguard" target="_blank" rel="noopener noreferrer">
+          github.com/ngominhtam1998/yumaguard
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
